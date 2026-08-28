@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TELECOMUNICACIONES VIDADICELL | Catálogo editable</title>
+<style>
+:root{--blue:#0b5cff;--dark:#111827;--muted:#667085;--bg:#f4f6fa;--white:#fff;--green:#16a34a;--red:#dc2626;--line:#e3e7ef}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--dark)}
+header{background:linear-gradient(135deg,#0b5cff,#173f9e);color:#fff;padding:22px 5% 35px}.nav{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{font-size:25px;font-weight:900}.hero{max-width:1180px;margin:35px auto 0}.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 8px}.hero p{margin:0;opacity:.92}
+main{max-width:1180px;margin:-18px auto 50px;padding:0 16px}.panel{background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 28px #00000010;margin-bottom:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;background:#eaf0ff;color:#1644a0}.tab.active{background:var(--blue);color:#fff}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:220px}.toolbar input,.toolbar select{padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.photo{height:190px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:70px}.photo img{width:100%;height:100%;object-fit:contain}.body{padding:15px}.brand{color:var(--blue);font-size:12px;font-weight:900;text-transform:uppercase}.name{font-size:18px;font-weight:900;margin:5px 0}.desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:40px}.spec{color:var(--muted);font-size:13px;line-height:1.6}.price{font-size:24px;font-weight:900;margin:10px 0}.actions{display:flex;gap:7px}.btn{border:0;border-radius:9px;padding:10px 12px;font-weight:800;cursor:pointer}.edit{background:#eaf0ff;color:#1747b8}.delete{background:#fee2e2;color:#991b1b}.wa{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;padding:11px;border-radius:9px;font-weight:800;margin-top:8px}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.form .full{grid-column:1/-1}.form label{font-size:13px;font-weight:800;display:block;margin-bottom:5px}.form input,.form textarea,.form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font-size:15px}.form textarea{min-height:100px;resize:vertical}.save{background:var(--blue);color:#fff}.cancel{background:#eef0f4}.preview{width:130px;height:130px;border-radius:12px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:50px;overflow:hidden}.preview img{width:100%;height:100%;object-fit:contain}.hint{color:var(--muted);font-size:13px}.empty{text-align:center;color:var(--muted);padding:35px}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:28px 15px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.form .full{grid-column:auto}.nav{align-items:flex-start;flex-direction:column}}@media(max-width:480px){.grid{grid-template-columns:1fr}.photo{height:220px}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav"><div><div class="logo">📱 TELECOMUNICACIONES VIDADICELL</div><small>Catálogo editable</small></div><strong>Panel de administración</strong></div>
+<div class="hero"><h1>Tu catálogo, bajo tu control</h1><p>Agrega fotos, modelos, precios y descripciones. También puedes editar o eliminar cualquier producto.</p></div>
+</header>
+
+<main>
+<div class="panel">
+<div class="tabs">
+<button class="tab active" id="tabCatalog" onclick="showTab('catalog')">📱 Ver catálogo</button>
+<button class="tab" id="tabAdmin" onclick="showTab('admin')">⚙️ Administrar productos</button>
+</div>
+</div>
+
+
+<section id="catalog">
+<div class="panel">
+<div class="toolbar"><input id="search" placeholder="🔎 Buscar modelo o marca..."><select id="sedeFilter"><option value="Todas">📍 Todas las sedes</option><option value="Satipo">Satipo</option><option value="Pichanaki">Pichanaki</option></select><select id="tiendaFilter"><option value="Todas">🏪 Todas las tiendas</option><option value="Tienda 1">Tienda 1</option><option value="Tienda 2">Tienda 2</option></select><select id="sort"><option value="default">Ordenar por</option><option value="low">Precio menor</option><option value="high">Precio mayor</option></select></div>
+<div id="categories" class="tabs"></div>
+</div>
+<div id="products" class="grid"></div>
+</section>
+
+<section id="admin" style="display:none">
+<div class="panel">
+<h2 id="formTitle">➕ Agregar celular</h2>
+<div class="panel" style="background:#f0fdf4;border:1px solid #bbf7d0;margin:0 0 16px">
+<strong>💬 WhatsApp de la tienda</strong>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<input id="whatsappAdmin" type="text" placeholder="51987654321" style="flex:1;min-width:220px;padding:12px;border:1px solid #bbf7d0;border-radius:9px">
+<button class="btn save" type="button" onclick="saveWhatsapp()">Guardar WhatsApp</button>
+</div>
+<div class="hint">Escribe el número con código de país, sin + ni espacios.</div>
+<div id="waStatus" class="hint" style="margin-top:6px"></div>
+</div>
+<p class="hint">Puedes cargar una foto desde tu computadora. Los cambios se guardan automáticamente en este navegador.</p>
+<form id="productForm" class="form">
+<input type="hidden" id="editId">
+<div><label>Marca</label><input id="brand" required placeholder="Samsung"></div>
+<div><label>Modelo</label><input id="name" required placeholder="Galaxy A16"></div>
+<div><label>Precio (S/)</label><input id="price" type="number" min="0" required placeholder="599"></div>
+<div><label>RAM</label><input id="ram" placeholder="4 GB"></div>
+<div><label>Almacenamiento</label><input id="storage" placeholder="128 GB"></div>
+<div><label>Cámara</label><input id="camera" placeholder="50 MP"></div>
+<div><label>Batería</label><input id="battery" placeholder="5000 mAh"></div>
+<div><label>Estado</label><select id="stock"><option>Disponible</option><option>Agotado</option><option>Oferta</option></select></div>
+<div><label>Sede</label><select id="sede"><option>Satipo</option><option>Pichanaki</option></select></div><div><label>Tienda (Satipo)</label><select id="tienda"><option>Tienda 1</option><option>Tienda 2</option></select></div>
+<div class="full"><label>Descripción</label><textarea id="description" placeholder="Escribe una descripción breve del celular..."></textarea></div>
+<div><label>Foto del celular</label><input id="imageFile" type="file" accept="image/*"><div class="hint">JPG, PNG o WEBP. La foto se guardará dentro del catálogo de este navegador.</div></div>
+<div><label>Vista previa</label><div id="preview" class="preview">📱</div></div>
+<div id="saveStatus" class="hint" style="margin:8px 0;font-weight:800"></div><div class="full"><button class="btn save" type="submit">💾 Guardar producto</button> <button class="btn cancel" type="button" onclick="resetForm()">Cancelar / limpiar</button></div>
+</form>
+</div>
+
+<div class="panel">
+<h2>📋 Productos actuales</h2>
+<div id="adminList"></div>
+</div>
+</section>
+</main>
+
+<footer><strong>TELECOMUNICACIONES VIDADICELL</strong><br>Catálogo de celulares · <span id="phoneText">WhatsApp por configurar</span></footer>
+
+<script>
+let WHATSAPP=localStorage.getItem("cellperu_whatsapp")||"51999999999";
+
+function loadWhatsapp(){
+ const el=document.getElementById("whatsappAdmin");
+ if(el) el.value=WHATSAPP;
+}
+function saveWhatsapp(){
+ const el=document.getElementById("whatsappAdmin"), status=document.getElementById("waStatus");
+ const value=(el.value||"").replace(/\D/g,"");
+ if(value.length<8){status.textContent="⚠️ Ingresa un número válido con código de país.";status.style.color="#dc2626";return;}
+ WHATSAPP=value;
+ localStorage.setItem("cellperu_whatsapp",WHATSAPP);
+ document.getElementById("phoneText").textContent=WHATSAPP;
+ status.textContent="✅ WhatsApp guardado correctamente.";
+ status.style.color="#16a34a";
+}
+
+const starter=[
+["Samsung","A57",1699,"","","",""],
+["Samsung","A17",899,"8 GB","256 GB","",""],
+["Samsung","A17",699,"6 GB","256 GB","",""],
+["Samsung","A16",559,"4 GB","128 GB","",""],
+["Samsung","A07",399,"4 GB","64 GB","",""],
+["Samsung","A26",1059,"8 GB","256 GB","",""],
+["Redmi","Note 15",799,"8 GB","256 GB","",""],
+["Redmi","Note 8",1629,"8 GB","512 GB","",""],
+["Redmi","Note 15",699,"6 GB","128 GB","",""],
+["Redmi","A7 Pro",499,"","","",""],
+["Redmi","Note 14",729,"","","",""],
+["Redmi","15C",529,"4 GB","128 GB","",""],
+["Redmi","15C",529,"4 GB","256 GB","",""],
+["Redmi","A7",499,"8 GB","64 GB","",""],
+["Redmi","A5",459,"","","",""],
+["Redmi","A7 Pro",429,"4 GB","64 GB","",""],
+["Motorola","Moto G06",459,"","","",""],
+["Honor","X5C Plus",599,"","","",""],
+["Honor","X7d",770,"6 GB","256 GB","",""],
+["Honor","X6C",699,"8 GB","256 GB","",""],
+["Honor","600E",1729,"","","",""],
+["Honor","8 Lite",1699,"","","",""],
+["Honor","X5d",499,"4 GB","64 GB","",""],
+["Honor","X5d",559,"","128 GB","",""],
+["Honor","X7d",899,"8 GB","256 GB","",""],
+["Honor","X5C",499,"4 GB","64 GB","",""],
+["Honor","X7e",799,"","","",""],
+["Honor","Play 10",459,"4 GB","128 GB","",""],
+["Honor","X5d",659,"","256 GB","",""],
+["Honor","Play",429,"3 GB","64 GB","",""]
+];
+let products=JSON.parse(localStorage.getItem("cellperu_products")||"null");
+if(!products){products=starter.map((x,i)=>({id:Date.now()+i,brand:x[0],name:x[1],price:x[2],ram:x[3],storage:x[4],camera:x[5],battery:x[6],description:"",image:"",stock:"Disponible",sede:"Satipo",tienda:"Tienda 1"}));save();}
+function save(){localStorage.setItem("cellperu_products",JSON.stringify(products));}
+let active="Todos";
+const money=n=>"S/ "+Number(n).toLocaleString("es-PE");
+function wa(p){return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola TELECOMUNICACIONES VIDADICELL, quiero consultar por el "+p.brand+" "+p.name+" de "+money(p.price)+". ¿Está disponible?")}`}
+function renderCats(){let bs=["Todos",...new Set(products.map(p=>p.brand))];document.getElementById("categories").innerHTML=bs.map(b=>`<button class="tab ${active===b?"active":""}" onclick="active='${b}';renderCats();renderCatalog()">${b}</button>`).join("")}
+function renderCatalog(){
+let q=document.getElementById("search").value.toLowerCase(), sort=document.getElementById("sort").value, sede=document.getElementById("sedeFilter").value, tienda=document.getElementById("tiendaFilter").value;
+let list=products.filter(p=>(active==="Todos"||p.brand===active)&&(sede==="Todas"||p.sede===sede)&&(sede!=="Satipo"||tienda==="Todas"||p.tienda===tienda)&&(`${p.brand} ${p.name}`).toLowerCase().includes(q));
+if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+document.getElementById("products").innerHTML=list.length?list.map(p=>`
+<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}">`:"📱"}</div><div class="body">
+<div class="brand">${p.brand}</div><div class="name">${p.name}</div>
+<div class="desc">${p.description||"Celular disponible en TELECOMUNICACIONES VIDADICELL."}</div>
+<div class="spec">🧠 RAM: ${p.ram||"Consultar"}<br>💾 Almacenamiento: ${p.storage||"Consultar"}<br>📷 Cámara: ${p.camera||"Consultar"}<br>🔋 Batería: ${p.battery||"Consultar"}</div>
+<div class="price">${money(p.price)}</div><div style="font-weight:800;font-size:13px;margin-bottom:5px">📍 Sede: ${p.sede||"Satipo"}${(p.sede||"Satipo")==="Satipo"?` · 🏪 ${p.tienda||"Tienda 1"}`:""}</div><div style="color:${p.stock==="Agotado"?"#dc2626":"#16a34a"};font-weight:800;font-size:13px">● ${p.stock}</div>
+${p.stock!=="Agotado"?`<a class="wa" href="${wa(p)}" target="_blank">💬 Consultar por WhatsApp</a>`:""}
+</div></article>`).join(""):'<div class="panel empty">No hay productos que coincidan.</div>';
+}
+function renderAdmin(){
+document.getElementById("adminList").innerHTML=products.map(p=>`
+<div style="display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0;flex-wrap:wrap">
+<div class="preview" style="width:70px;height:70px;font-size:30px">${p.image?`<img src="${p.image}">`:"📱"}</div>
+<div style="flex:1;min-width:180px"><strong>${p.brand} ${p.name}</strong><br><span style="color:#667085">${money(p.price)} · 📍 ${p.sede||"Satipo"}${(p.sede||"Satipo")==="Satipo"?` · 🏪 ${p.tienda||"Tienda 1"}`:""} · ${p.ram||"RAM —"} · ${p.storage||"memoria —"}</span></div>
+<div class="actions"><button class="btn edit" onclick="editProduct(${p.id})">✏️ Editar</button><button class="btn delete" onclick="deleteProduct(${p.id})">🗑️ Eliminar</button></div>
+</div>`).join("");
+}
+function showTab(tab){
+document.getElementById("catalog").style.display=tab==="catalog"?"block":"none";document.getElementById("admin").style.display=tab==="admin"?"block":"none";
+document.getElementById("tabCatalog").classList.toggle("active",tab==="catalog");document.getElementById("tabAdmin").classList.toggle("active",tab==="admin");
+if(tab==="admin"){renderAdmin();loadWhatsapp();}
+}
+function resetForm(){document.getElementById("productForm").reset();document.getElementById("editId").value="";document.getElementById("formTitle").textContent="➕ Agregar celular";document.getElementById("preview").innerHTML="📱";const s=document.getElementById("saveStatus");if(s)s.textContent=""}
+function editProduct(id){
+let p=products.find(x=>x.id===id);if(!p)return;
+showTab("admin");document.getElementById("editId").value=p.id;document.getElementById("brand").value=p.brand;document.getElementById("name").value=p.name;document.getElementById("price").value=p.price;document.getElementById("ram").value=p.ram;document.getElementById("storage").value=p.storage;document.getElementById("camera").value=p.camera;document.getElementById("battery").value=p.battery;document.getElementById("stock").value=p.stock;document.getElementById("sede").value=p.sede||"Satipo";document.getElementById("tienda").value=p.tienda||"Tienda 1";document.getElementById("description").value=p.description;document.getElementById("preview").innerHTML=p.image?`<img src="${p.image}">`:"📱";document.getElementById("formTitle").textContent="✏️ Editar celular";window.scrollTo({top:document.getElementById("admin").offsetTop-20,behavior:"smooth"});
+}
+function deleteProduct(id){if(confirm("¿Eliminar este celular del catálogo?")){products=products.filter(p=>p.id!==id);save();document.getElementById("phoneText").textContent=WHATSAPP;renderCats();renderCatalog();renderAdmin();}}
+document.getElementById("imageFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>document.getElementById("preview").innerHTML=`<img src="${r.result}">`;r.readAsDataURL(f)});
+document.getElementById("productForm").addEventListener("submit",e=>{
+e.preventDefault();
+const editId=document.getElementById("editId").value;
+const brandEl=document.getElementById("brand"), nameEl=document.getElementById("name"), priceEl=document.getElementById("price");
+const ramEl=document.getElementById("ram"), storageEl=document.getElementById("storage"), cameraEl=document.getElementById("camera");
+const batteryEl=document.getElementById("battery"), stockEl=document.getElementById("stock"), sedeEl=document.getElementById("sede"), tiendaEl=document.getElementById("tienda"), descriptionEl=document.getElementById("description");
+const fileEl=document.getElementById("imageFile"), statusEl=document.getElementById("saveStatus");
+const existing=editId?products.find(x=>x.id===Number(editId)):null;
+const finish=(image)=>{
+const p={id:editId?Number(editId):Date.now(),brand:brandEl.value.trim(),name:nameEl.value.trim(),price:Number(priceEl.value),
+ram:ramEl.value.trim(),storage:storageEl.value.trim(),camera:cameraEl.value.trim(),battery:batteryEl.value.trim(),
+stock:stockEl.value,sede:sedeEl.value,tienda:tiendaEl.value,description:descriptionEl.value.trim(),image:image||(existing?existing.image:"")};
+if(!p.brand||!p.name||!Number.isFinite(p.price)){statusEl.textContent="⚠️ Completa marca, modelo y precio.";return;}
+if(editId){const i=products.findIndex(x=>x.id===Number(editId));if(i>=0)products[i]=p;}else products.push(p);
+try{localStorage.setItem("cellperu_products",JSON.stringify(products));
+statusEl.textContent="✅ ¡Guardado correctamente!";
+statusEl.style.color="#16a34a";renderCats();renderCatalog();renderAdmin();
+setTimeout(resetForm,900);
+}catch(err){statusEl.textContent="⚠️ No se pudo guardar. Si agregaste una foto, prueba una imagen más pequeña.";statusEl.style.color="#dc2626";}
+};
+const file=fileEl.files&&fileEl.files[0];
+if(file){const reader=new FileReader();reader.onload=()=>finish(reader.result);reader.onerror=()=>{statusEl.textContent="⚠️ No se pudo leer la foto.";};reader.readAsDataURL(file);}
+else finish("");
+});
+
+document.getElementById("search").addEventListener("input",renderCatalog);document.getElementById("sort").addEventListener("change",renderCatalog);document.getElementById("sedeFilter").addEventListener("change",renderCatalog);document.getElementById("tiendaFilter").addEventListener("change",renderCatalog);
+document.getElementById("phoneText").textContent=WHATSAPP;
+renderCats();renderCatalog();
+</script>
+</body>
+</html>
